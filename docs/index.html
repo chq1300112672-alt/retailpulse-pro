@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RetailPulse Pro — E-commerce True Break-Even ROAS & Net Profit Calculator</title>
+  <meta name="description" content="Calculate true e-commerce net profit, return-adjusted break-even ROAS heatmaps, and multi-coupon promo stress tests for Amazon FBA, TikTok Shop, Shopify, Douyin, Tmall, and PDD." />
+  <meta property="og:title" content="RetailPulse Pro — E-commerce True Break-Even ROAS & Net Profit Workbench" />
+  <meta property="og:description" content="Stop scaling fake best-sellers. Factor in return rates, non-refundable ad spend, and stacked promo coupons in seconds." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://retailpulse-pro.cloud.run" />
+  <style>
+    :root {
+      --bg: #f6f8f7;
+      --card: #ffffff;
+      --ink: #121a18;
+      --muted: #52635e;
+      --brand: #0d6b58;
+      --brand-dark: #094f41;
+      --accent: #e6f4f0;
+      --danger: #b91c1c;
+      --border: #dce4e0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 28px 20px 64px; }
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; flex-wrap: wrap; margin-bottom: 36px;
+    }
+    .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 19px; color: var(--ink); text-decoration: none; }
+    .badge { background: var(--brand); color: #fff; border-radius: 8px; padding: 5px 9px; font-size: 13px; }
+    .cta {
+      display: inline-block; background: var(--brand); color: #fff; text-decoration: none;
+      padding: 12px 22px; border-radius: 10px; font-weight: 700; font-size: 15px;
+      transition: background 0.15s ease;
+    }
+    .cta:hover { background: var(--brand-dark); }
+    .cta-outline {
+      display: inline-block; background: #fff; color: var(--brand); text-decoration: none;
+      padding: 11px 20px; border-radius: 10px; font-weight: 700; font-size: 15px;
+      border: 1.5px solid var(--brand);
+    }
+    .hero {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+      padding: 36px 32px; margin-bottom: 28px;
+    }
+    .pill {
+      display: inline-block; background: var(--accent); color: var(--brand);
+      font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; margin-bottom: 12px;
+    }
+    h1 { font-size: clamp(26px, 4vw, 38px); line-height: 1.22; margin: 0 0 14px; }
+    .sub { color: var(--muted); font-size: 16px; max-width: 720px; margin: 0 0 22px; }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin-bottom: 28px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; }
+    .card h3 { margin: 0 0 8px; font-size: 17px; color: var(--brand-dark); }
+    .card p { margin: 0; color: var(--muted); font-size: 14px; }
+    .calc {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 26px; margin-bottom: 28px;
+    }
+    .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; margin: 16px 0; }
+    label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
+    input {
+      width: 100%; padding: 9px 11px; border: 1px solid var(--border); border-radius: 8px;
+      font-size: 15px; font-weight: 600; color: var(--ink);
+    }
+    .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-top: 16px; }
+    .metric { background: var(--bg); border-radius: 10px; padding: 14px 16px; border: 1px solid var(--border); }
+    .metric .k { font-size: 12px; color: var(--muted); }
+    .metric .v { font-size: 24px; font-weight: 800; margin-top: 4px; }
+    .metric.bad .v { color: var(--danger); }
+    .metric.good .v { color: var(--brand); }
+    .shots img { width: 100%; border-radius: 12px; border: 1px solid var(--border); display: block; }
+    footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 40px; }
+    footer a { color: var(--brand); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="logo" href="https://retailpulse-pro.cloud.run">
+        <span class="badge">RP</span> RetailPulse Pro
+      </a>
+      <a class="cta" href="https://retailpulse-pro.cloud.run">Launch Live Workbench →</a>
+    </header>
+
+    <section class="hero">
+      <div class="pill">Amazon FBA · TikTok Shop · Shopify · Douyin · Tmall · PDD · XHS</div>
+      <h1>Your Ad ROAS Says Profit.<br />Your Bank Account Says Loss.</h1>
+      <p class="sub">
+        RetailPulse Pro calculates your <strong>true return-adjusted break-even ROAS</strong>, runs 4-layer coupon-stacking stress tests, and audits ad compliance — online or 100% offline so your COGS never leave your device.<br />
+        电商真实净利润、退货率×投流ROI热力盘、大促叠券防破价沙盘与广告法违禁词巡检工作台。
+      </p>
+      <div class="actions">
+        <a class="cta" href="https://retailpulse-pro.cloud.run">Open Full App (Free) →</a>
+        <a class="cta-outline" href="https://github.com/chq1300112672-alt/retailpulse-pro">View GitHub Repo</a>
+      </div>
+    </section>
+
+    <section class="calc">
+      <h2 style="margin:0 0 6px;font-size:20px;">Quick Interactive Check: True Break-Even ROAS</h2>
+      <p style="margin:0;color:var(--muted);font-size:14px;">See how return rate &amp; non-refundable ad spend raise your real break-even cliff (try the full 5×5 heatmap inside the live app).</p>
+      <div class="calc-grid">
+        <div><label>Selling Price ($ / ¥)</label><input id="price" type="number" value="89" step="0.5" /></div>
+        <div><label>Unit COGS + Packaging</label><input id="cogs" type="number" value="26" step="0.5" /></div>
+        <div><label>Shipping + Insurance</label><input id="ship" type="number" value="5.4" step="0.1" /></div>
+        <div><label>Platform + Creator Fee (%)</label><input id="fee" type="number" value="12.6" step="0.1" /></div>
+        <div><label>Return Rate (%)</label><input id="ret" type="number" value="28" step="1" /></div>
+        <div><label>Current Ad ROAS</label><input id="roas" type="number" value="2.8" step="0.1" /></div>
+      </div>
+      <div class="metrics">
+        <div class="metric"><div class="k">Naive Break-Even ROAS (No Returns)</div><div class="v" id="naive">—</div></div>
+        <div class="metric"><div class="k">True Break-Even ROAS (With Returns)</div><div class="v" id="trueRoas">—</div></div>
+        <div class="metric" id="profitBox"><div class="k">Est. Net Profit / Shipped Order</div><div class="v" id="profit">—</div></div>
+      </div>
+      <div style="margin-top:16px;">
+        <a class="cta" href="https://retailpulse-pro.cloud.run">Run Full 5×5 Heatmap &amp; Promo Stress Test →</a>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h3>1. 5×5 Return × ROAS Heatmap</h3>
+        <p>Preset fee structures for 7 major marketplaces &amp; 6 real category cases. Spot profit cliffs instantly before scaling ad spend.</p>
+      </div>
+      <div class="card">
+        <h3>2. 4-Layer Promo Stacking Test</h3>
+        <p>Test cross-store discounts + store vouchers + creator coupons + VIP + 2nd-item 50% off so coupon hunters never wipe your margin.</p>
+      </div>
+      <div class="card">
+        <h3>3. Compliance &amp; 5-Image Scripts</h3>
+        <p>Offline risky-word audit with one-click compliant rewrites, plus structured 5-image hero briefs built from buyer pain points.</p>
+      </div>
+    </section>
+
+    <section class="grid shots">
+      <div class="card">
+        <h3>True Net Profit &amp; ROAS Heatmap</h3>
+        <img src="https://raw.githubusercontent.com/chq1300112672-alt/retailpulse-pro/main/assets/roas-heatmap.png" alt="RetailPulse Pro ROAS Heatmap" />
+      </div>
+      <div class="card">
+        <h3>Promo Coupon Stacking Stress Test</h3>
+        <img src="https://raw.githubusercontent.com/chq1300112672-alt/retailpulse-pro/main/assets/promo-stress-test.png" alt="RetailPulse Pro Promo Stress Test" />
+      </div>
+    </section>
+
+    <footer>
+      <a href="https://retailpulse-pro.cloud.run">RetailPulse Pro Live App</a> ·
+      <a href="https://github.com/chq1300112672-alt/retailpulse-pro">GitHub Repository</a>
+    </footer>
+  </div>
+
+  <script>
+    function recalc() {
+      const P = parseFloat(document.getElementById('price').value) || 0;
+      const C = parseFloat(document.getElementById('cogs').value) || 0;
+      const S = parseFloat(document.getElementById('ship').value) || 0;
+      const fee = (parseFloat(document.getElementById('fee').value) || 0) / 100;
+      const ret = Math.min(0.95, Math.max(0, (parseFloat(document.getElementById('ret').value) || 0) / 100));
+      const roas = Math.max(0.1, parseFloat(document.getElementById('roas').value) || 0.1);
+      const eff = 1 - ret;
+      const naiveMargin = P * (1 - fee) - C - S;
+      const trueMargin = eff * (P * (1 - fee) - C) - S;
+      const adCost = P / roas;
+      const net = trueMargin - adCost;
+      document.getElementById('naive').textContent = naiveMargin > 0 ? (P / naiveMargin).toFixed(2) : '∞';
+      document.getElementById('trueRoas').textContent = trueMargin > 0 ? (P / trueMargin).toFixed(2) : '∞';
+      const pEl = document.getElementById('profit');
+      const box = document.getElementById('profitBox');
+      pEl.textContent = (net >= 0 ? '+' : '') + net.toFixed(2);
+      box.className = 'metric ' + (net >= 0 ? 'good' : 'bad');
+    }
+    document.querySelectorAll('input').forEach(el => el.addEventListener('input', recalc));
+    recalc();
+  </script>
+</body>
+</html>
